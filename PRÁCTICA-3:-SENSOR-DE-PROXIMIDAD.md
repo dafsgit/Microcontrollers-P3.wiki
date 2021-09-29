@@ -61,12 +61,12 @@ Por último, de acuerdo con la datasheet, se debe considerar un delay de 60 us p
 # **Resultados**
 El programa se editó en _MPLAB X IDE_ y se programó en lenguaje C. Sin embargo, se utilizó el software de simulación _PIC18 Simulator IDE_ para visualizarlo y comprobar su correcto funcionamiento antes de armarlo en físico. Esto gracias a que en _PIC18 Simulator_ se puede regular la velocidad de simulación del microcontrolador, pues la forma de simular el sensor es por medio de un botón, representando la señal en ALTO que manda el sensor al pin echo mientras no vuelve el tren de pulsos. En el software _Proteus_ anteriormente utilizado, el timer sufría de stack overflow en cada medición, pues se manejan tiempos muy pequeños.
 
-Para armar el circuito completo se utilizó el PIC18F4550, resistencias de 10K ohms, de 50 ohms, 1 push button, 3 displays de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO.
+Para armar el circuito completo se utilizó el PIC18F4550, resistencias de 10K ohms, de 50 ohms, 1 push button, 3 displays de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO. También se puede añadir un led en simulación para observar el comportamiento del trigger.
 
 El esquemático del circuito se ve así:
-![](***************)
+![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito.png)
 
-Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. El vídeo del funcionamiento se puede encontrar dando clic [AQUÍ](https://youtu.be/0tVbBQjkvKE).
+Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. El vídeo del funcionamiento se puede encontrar dando clic [AQUÍ](********).
 
 ************(Resultados en físico)
 
