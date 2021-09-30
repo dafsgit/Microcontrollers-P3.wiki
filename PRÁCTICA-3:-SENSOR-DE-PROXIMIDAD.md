@@ -3,6 +3,15 @@
 # **Conceptos básicos**
 
 # **Materiales**
+ 1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
+
+ 2) PIC18F4550: circuito integrado programable capaz de realizar y controlar tareas programadas. 8 Bits, 48 MHz, 32 KB, 2 KB, 40 pines.
+
+ 3) 3 Display de 7 segmentos: dispositivo electrónico de visualización, son utilizados para representar números o letras.
+
+ 4) Sensor de proximidad ultrasónico HC-SR04: dispositivo que mide la distancia mediante el uso de ondas ultrasónicas y recibe la onda reflejada que retorna desde el objeto. Mide la distancia al objeto contando el tiempo entre emisión y recepción.
+
+ 5) Resistencias de 10k ohms: componente eléctrico utilizado para reducir la cantidad de corriente que pasa a través de un conductor.
 
 # **Descripción**
 El propósito de esta práctica es instrumentar un sensor ultrasónico HC-SR04.
@@ -72,3 +81,6 @@ Una vez que se verificó que las distancias fueran muy similares a la realidad, 
 
 # **Conclusiones**
 
+Pudimos mantener la configuración física de la misma forma en la que conectamos el pic para la práctica anterior, agregando el sensor ultrasónico, por supuesto.
+
+Si bien tuvimos problemas iniciales con las configuraciones de los pines, finalmente pudimos ver un funcionamiento correcto tanto en la simulación de PicSimulator como en Proteus.
