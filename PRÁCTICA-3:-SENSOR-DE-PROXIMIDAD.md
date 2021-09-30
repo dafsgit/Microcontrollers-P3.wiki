@@ -81,6 +81,6 @@ Una vez que se verificó que las distancias fueran muy similares a la realidad, 
 
 # **Conclusiones**
 
-Pudimos mantener la configuración física de la misma forma en la que conectamos el pic para la práctica anterior, agregando el sensor ultrasónico, por supuesto.
+Si bien tuvimos problemas iniciales con las configuraciones de los pines debido a que estas cambiaron a lenguaje C, finalmente pudimos ver un funcionamiento correcto tanto en la simulación de PicSimulator como en Proteus. Por otro lado, también presentamos problemas en el circuito físico por lo que fue necesario probar con un multímetro que los cables, pines y componentes estuvieran recibiendo correctamente la señal de voltaje.
 
-Si bien tuvimos problemas iniciales con las configuraciones de los pines, finalmente pudimos ver un funcionamiento correcto tanto en la simulación de PicSimulator como en Proteus.
+Esta práctica fue retadora debido a las múltiples problemáticas presentadas, pero al solucionarlas aprendimos aún más y desarrollamos un mejor entendimiento para los proyectos futuros
