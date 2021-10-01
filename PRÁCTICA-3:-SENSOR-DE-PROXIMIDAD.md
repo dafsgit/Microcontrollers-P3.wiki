@@ -12,18 +12,19 @@ Para esta práctica fue utilizado de nuevo el entorno de programación MPLAB X I
 
 # **Conceptos básicos**
 ### _Lenguaje de programación C_
-
+Lenguaje de medio nivel que dispone de las estructuras típicas de los lenguajes de alto nivel pero, a su vez, dispone de construcciones del lenguaje que permiten un control a bajo nivel. Con el se desarrollan tanto aplicaciones como sistemas operativos a la vez que forma la base de otros lenguajes más actuales como Java, C++ o C#.  
 
 ### _Sensor ultrasónico_
-
+Dispositivo electrónico que mide la distancia mediante el uso de ondas ultrasónicas. El cabezal emite una onda ultrasónica y recibe la onda reflejada que retorna desde el objeto. Los sensores ultrasónicos miden la distancia al objeto contando el tiempo entre la emisión y la recepción.
 
 ### _Trigger_
-
+Parte del sensor ultrasónico que se encarga de mandar el pulso de ultrasonidos.
 
 ### _Echo_
-
+Parte del sensor ultrasónico que se encarga de recibir el pulso de ultrasonidos.
 
 ### _PIC18 Simulator IDE_
+Aplicación que proporciona a los usuarios de microcontroladores _Microchip_ un entorno de desarrollo gráfico fácil de usar para Windows con simulador integrado (emulador), compilador básico de imágenes, ensamblador, desensamblador y depurador.
 
 
 # **Materiales**
