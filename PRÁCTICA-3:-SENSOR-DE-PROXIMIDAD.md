@@ -23,10 +23,6 @@ Parte del sensor ultrasónico que se encarga de mandar el pulso de ultrasonidos.
 ### _Echo_
 Parte del sensor ultrasónico que se encarga de recibir el pulso de ultrasonidos.
 
-### _PIC18 Simulator IDE_
-Aplicación que proporciona a los usuarios de microcontroladores _Microchip_ un entorno de desarrollo gráfico fácil de usar para Windows con simulador integrado (emulador), compilador básico de imágenes, ensamblador, desensamblador y depurador.
-
-
 # **Materiales**
  1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
 
@@ -71,9 +67,9 @@ T1CONbits.TMR1ON = 1;
 while(PORTCbits.RC1 == 1);
 T1CONbits.TMR1ON = 0;
 ```
-Se obtiene el valor en que se quedó el timer y se divide entre 6, ya que un ciclo de instrucción equivale a 1/6 us, así se obtiene el valor de tiempo que se tardó en microsegundos. Luego, de acuerdo con el datasheet del sensor, basta con dividir el tiempo en microsegundos entre 58 para obtener la distancia en centímetros a la que está la superficie que hizo rebotar la señal.
+Se obtiene el valor en que se quedó el timer y se divide entre 1, ya que un ciclo de instrucción equivale a 1 us, así se obtiene el valor de tiempo que se tardó en microsegundos. Luego, de acuerdo con el datasheet del sensor, basta con dividir el tiempo en microsegundos entre 58 para obtener la distancia en centímetros a la que está la superficie que hizo rebotar la señal.
 ```
-float time = (float)TMR1_ReadTimer()/(float)6;
+float time = (float)TMR1_ReadTimer()/(float)1;
 float cm = time/(float)58;
 ```
 Ya que se obtuvo la distancia en centímetros, se tiene que mostrar por medio de los displays de 7 segmentos. Para esto, es necesario dividir el número en dígitos: primero se multiplica la cantidad por 10 para tener el primer decimal en el lugar de las unidades, castear el valor a entero para eliminar el resto y poder realizar operaciones de módulo de 10 para obtener cada número. Después, cada dígito se manda a una función que expresa ese número en el display de ánodo común. Por el puerto D se muestra el primer decimal, por el puerto B las unidades y por el puerto A las decenas de la cantidad en centímetros. El puerto B tiene una configuración para mandar señal en BAJO al bit más significativo, que es el que se utilizaría para el punto decimal.
@@ -93,19 +89,28 @@ __delay_us(60);
 Por último, de acuerdo con la datasheet, se debe considerar un delay de 60 us para volver a hacer el procedimiento de medición y que el sensor funcione correctamente.
 
 # **Resultados**
-El programa se editó en _MPLAB X IDE_ y se programó en lenguaje C. Sin embargo, se utilizó el software de simulación _PIC18 Simulator IDE_ para visualizarlo y comprobar su correcto funcionamiento antes de armarlo en físico. Esto gracias a que en _PIC18 Simulator_ se puede regular la velocidad de simulación del microcontrolador, pues la forma de simular el sensor es por medio de un botón, representando la señal en ALTO que manda el sensor al pin echo mientras no vuelve el tren de pulsos. En el software _Proteus_ anteriormente utilizado, el timer sufría de stack overflow en cada medición, pues se manejan tiempos muy pequeños.
+El programa se editó en _MPLAB X IDE_ y se programó en lenguaje C. Sin embargo, se utilizó el software de simulación _Proteus 8 Professional_ para visualizarlo y comprobar su correcto funcionamiento antes de armarlo en físico. Esto gracias a que en _Proteus_ se puede simular el sensor ultrasónico, ya que posee las librerías de este componente.
 
-Para armar el circuito completo se utilizó el PIC18F4550, resistencias de 10K ohms, de 50 ohms, 1 push button, 3 displays de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO. También se puede añadir un led en simulación para observar el comportamiento del trigger.
+Para armar el circuito completo se utilizó el PIC18F4550, resistencias de 10K ohms, de 50 ohms, 3 displays de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO. También se puede añadir un osciloscopio para monitorear el comportamiento de las señales en contacto con el sensor.
 
 El esquemático del circuito se ve así:
 ![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito.png)
 
-Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. El vídeo del funcionamiento se puede encontrar dando clic [AQUÍ](********).
+Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. Sin embargo, existieron algunas dificultades para programar el PIC y que haga uso correcto del sensor.
 
-************(Resultados en físico)
+Aún así, se hicieron distintas pruebas en el simulador _Proteus_ para comprobar el funcionamiento del programa:
+* La distancia configurada en el sensor fue de 11.4 cm. Podemos ver que la cantidad se muestra correctamente. Aunque no se incluyó en la simulación, al lado del segundo dígito iría el punto decimal, pues está programado con el pin RB7.
+![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito114.png)
+
+* La distancia configurada en el sensor fue de 86 cm. Podemos ver que la cantidad también se muestra correctamente en los displays.
+![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito86.png)
+
+* La distancia configurada en el sensor fue de 37.5 cm. Podemos ver que la cantidad se muestra correctamente, con esto concluimos el funcionamiento exitoso del código.
+![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito375.png)
+
 
 # **Conclusiones**
 
-Si bien tuvimos problemas iniciales con las configuraciones de los pines debido a que estas cambiaron a lenguaje C, finalmente pudimos ver un funcionamiento correcto tanto en la simulación de PicSimulator como en Proteus. Por otro lado, también presentamos problemas en el circuito físico por lo que fue necesario probar con un multímetro que los cables, pines y componentes estuvieran recibiendo correctamente la señal de voltaje.
+Si bien tuvimos problemas iniciales con las configuraciones de los pines debido a que estas cambiaron a lenguaje C, finalmente pudimos ver un funcionamiento correcto en la simulación de Proteus. Por otro lado, también presentamos problemas en el circuito físico por lo que fue necesario probar con un multímetro que los cables, pines y componentes estuvieran recibiendo correctamente la señal de voltaje.
 
-Esta práctica fue retadora debido a las múltiples problemáticas presentadas, pero al solucionarlas aprendimos aún más y desarrollamos un mejor entendimiento para los proyectos futuros
+Esta práctica fue retadora debido a las múltiples problemáticas presentadas, pero al solucionarlas aprendimos aún más y desarrollamos un mejor entendimiento para los proyectos futuros.
