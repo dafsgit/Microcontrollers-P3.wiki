@@ -1,6 +1,30 @@
 # **Resumen**
+A lo largo de esta tercera práctica de laboratorio fue desarrollado un sistema con un sensor ultrasónico basado en microcontrolador, donde se determinaban las distancias medidas con el ancho de pulso del sensor, y se interpretaban a través de un arreglo de displays de 7 segmentos. Esto con el objetivo de dar uso a puertos,  interrupciones  y  timers  para  el  desarrollo  de  aplicaciones  de  mayor  complejidad, donde los tiempos de respuesta son cruciales.
+
+A diferencia prácticas anteriores donde programábamos con lenguaje ensamblador, en esta ocasión pudimos poner en práctica la programación del microcontrolador en lenguaje C. Para la configuración del Timer se dio uso del reloj interno. Como se ha mencionado antes, para medir las distancia fue utilizado un sensor ultrasónico de modelo HC-SR04, para el cual fueron asignados 2 pines del microcontrolador, uno como señal de _trigger_ y otro como _echo_.
+
+El sensor funcionaba mandando un tren de pulsos que al chocar en la superficie regresaban al mismo sensor, para que después de ser medido el tiempo transcurrido entre que se emitían y regresaban, se interpretara por el microcontrolador y a partir de ciertas operaciones apoyándonos de las especificaciones del sensor, se pudiera calcular la distancia medida entre el sensor y aquella superficie.
+
+Finalmente, se realizó una sección de código para decodificar el valor de la distancia en centímetros y pudiera ser mostrada en los displays de 7 segmentos, asignados a los puertos A, B y D, los cuáles eran correspondientes a las decenas, unidades y decimas de segundos.
+
+Para esta práctica fue utilizado de nuevo el entorno de programación MPLAB X IDE, con la inclusión del entorno de simulación PIC18 Simulator IDE, ya que este permitía regular la velocidad de simulación.
+
 
 # **Conceptos básicos**
+### _Lenguaje de programación C_
+
+
+### _Sensor ultrasónico_
+
+
+### _Trigger_
+
+
+### _Echo_
+
+
+### _PIC18 Simulator IDE_
+
 
 # **Materiales**
  1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
