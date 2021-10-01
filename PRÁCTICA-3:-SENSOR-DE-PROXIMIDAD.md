@@ -7,7 +7,7 @@ El sensor funcionaba mandando un tren de pulsos que al chocar en la superficie r
 
 Finalmente, se realizó una sección de código para decodificar el valor de la distancia en centímetros y pudiera ser mostrada en los displays de 7 segmentos, asignados a los puertos A, B y D, los cuáles eran correspondientes a las decenas, unidades y decimas de segundos.
 
-Para esta práctica fue utilizado de nuevo el entorno de programación MPLAB X IDE, con la inclusión del entorno de simulación PIC18 Simulator IDE, ya que este permitía regular la velocidad de simulación.
+Para esta práctica fue utilizado de nuevo el entorno de programación MPLAB X IDE, con la inclusión del entorno de simulación Proteus 8 Professional, ya que este permitía simular el sensor.
 
 
 # **Conceptos básicos**
