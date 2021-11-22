@@ -106,7 +106,7 @@ Se hicieron distintas pruebas en el simulador _Proteus_ para comprobar el funcio
 * La distancia configurada en el sensor fue de 37.5 cm. Podemos ver que la cantidad se muestra correctamente, con esto concluimos el funcionamiento exitoso del código.
 ![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito375.png)
 
-Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. El comportamiento del circuito se puede observar [AQUÍ](https://youtu.be/cKDGHWBPmCw).
+Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. Para hacer un poco más sencilla la implementación física, se utilizó una pantalla LCD para mostrar la distancia que registra el sensor. El comportamiento del circuito se puede observar [AQUÍ](https://youtu.be/cKDGHWBPmCw).
 
 # **Conclusiones**
 
