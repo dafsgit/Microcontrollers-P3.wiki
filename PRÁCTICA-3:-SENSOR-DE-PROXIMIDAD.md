@@ -96,9 +96,7 @@ Para armar el circuito completo se utilizó el PIC18F4550, resistencias de 10K o
 El esquemático del circuito se ve así:
 ![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito.png)
 
-Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. Sin embargo, existieron algunas dificultades para programar el PIC y que haga uso correcto del sensor.
-
-Aún así, se hicieron distintas pruebas en el simulador _Proteus_ para comprobar el funcionamiento del programa:
+Se hicieron distintas pruebas en el simulador _Proteus_ para comprobar el funcionamiento del programa:
 * La distancia configurada en el sensor fue de 11.4 cm. Podemos ver que la cantidad se muestra correctamente. Aunque no se incluyó en la simulación, al lado del segundo dígito iría el punto decimal, pues está programado con el pin RB7.
 ![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito114.png)
 
@@ -108,9 +106,10 @@ Aún así, se hicieron distintas pruebas en el simulador _Proteus_ para comproba
 * La distancia configurada en el sensor fue de 37.5 cm. Podemos ver que la cantidad se muestra correctamente, con esto concluimos el funcionamiento exitoso del código.
 ![](https://github.com/dafsgit/Microcontrollers-P3/blob/main/images/circuito375.png)
 
+Una vez que se verificó que las distancias fueran muy similares a la realidad, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 y MPLAB X IPE. El comportamiento del circuito se puede observar [AQUÍ](https://youtu.be/cKDGHWBPmCw).
 
 # **Conclusiones**
 
-Si bien tuvimos problemas iniciales con las configuraciones de los pines debido a que estas cambiaron a lenguaje C, finalmente pudimos ver un funcionamiento correcto en la simulación de Proteus. Por otro lado, también presentamos problemas en el circuito físico por lo que fue necesario probar con un multímetro que los cables, pines y componentes estuvieran recibiendo correctamente la señal de voltaje.
+Si bien tuvimos problemas iniciales con las configuraciones de los pines debido a que estas cambiaron a lenguaje C, finalmente pudimos ver un funcionamiento correcto en la simulación de Proteus y en la implementación física. Es importante mencionar que antes de que la práctica saliera bien, presentamos problemas en el circuito físico por lo que fue necesario probar con un multímetro que los cables, pines y componentes estuvieran recibiendo correctamente la señal de voltaje.
 
 Esta práctica fue retadora debido a las múltiples problemáticas presentadas, pero al solucionarlas aprendimos aún más y desarrollamos un mejor entendimiento para los proyectos futuros.
